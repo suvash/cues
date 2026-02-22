@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@anthropic-ai/claude-code": "^2.1.50",
+    "@openai/codex": "^0.104.0",
+    "@sourcegraph/amp": "^0.0.1771776152-ge41af0"
+  }
+}
