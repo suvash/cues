@@ -1,5 +1,5 @@
 {
-  description = "A basic flake with a shell";
+  description = "Elixir development environment";
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
   inputs.systems.url = "github:nix-systems/default";
   inputs.flake-utils = {
@@ -16,10 +16,17 @@
           inherit system;
           config.allowUnfree = true;
         };
-        devPkgs = [ pkgs.nodejs ];
+        beamPkgs = with pkgs.beam28Packages; [
+          erlang
+          elixir_1_19
+          (elixir-ls.override { elixir = elixir_1_19; })
+        ];
+        nodePkgs = [
+          pkgs.nodejs
+        ];
       in
       {
-        devShells.default = pkgs.mkShell { packages = [ ] ++ devPkgs; };
+        devShells.default = pkgs.mkShell { packages = beamPkgs ++ nodePkgs; };
       }
     );
 }
